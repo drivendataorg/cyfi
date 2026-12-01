@@ -320,6 +320,6 @@ class EvaluatePreds:
         )
         actual_density_boxplot.figure.savefig(self.save_dir / "actual_density_boxplot.png")
 
-        if "regional_rmse" in results:
-            regional_barplot = generate_regional_barplot(results["regional_rmse"])
+        if "regional_rmse" in results["severity"]:
+            regional_barplot = generate_regional_barplot(results["severity"]["regional_rmse"])
             regional_barplot.figure.savefig(self.save_dir / "regional_rmse.png")
