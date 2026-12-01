@@ -100,3 +100,24 @@ def test_calculate_all_and_save(experiment_config, tmp_path):
         "overall_mae",
         "classification_report",
     ]
+
+
+def test_regional_rmse_plot(experiment_config, tmp_path):
+    with_region_dir = tmp_path / "with_region"
+    ep = EvaluatePreds(
+        y_true_csv=experiment_config.predict_csv,
+        y_pred_csv=experiment_config.save_dir / "preds.csv",
+        save_dir=with_region_dir,
+    )
+    ep.calculate_all_and_save()
+    assert (with_region_dir / "regional_rmse.png").exists()
+
+    without_region_dir = tmp_path / "without_region"
+    ep_no_region = EvaluatePreds(
+        y_true_csv=experiment_config.predict_csv,
+        y_pred_csv=experiment_config.save_dir / "preds.csv",
+        save_dir=without_region_dir,
+    )
+    ep_no_region.region = None
+    ep_no_region.calculate_all_and_save()
+    assert not (without_region_dir / "regional_rmse.png").exists()
